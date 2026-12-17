@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ shop_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="box">
+        <h1>{{ shop_name }}</h1>
+        <p>UPI Payment</p>
+
+        <form method="POST">
+            <input type="number" name="amount" placeholder="Amount (Rs)" min="1" required>
+            <button type="submit">QR Banao</button>
+        </form>
+
+        <p class="error">{{ error }}</p>
+
+        {% if qr_image %}
+            <h3>Rs {{ amount }} pay karo</h3>
+            <img src="data:image/png;base64,{{ qr_image }}" alt="QR code">
+        {% endif %}
+    </div>
+</body>
+</html>
